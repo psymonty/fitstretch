@@ -2,6 +2,14 @@
 
 Static one-page site for FitStretch, Alex Mauro's kettlebell sport club in Clapham. No build step: plain HTML, CSS and JavaScript, ready for GitHub Pages.
 
+## Booking prototype (for the Wix Studio conversation)
+- `book.html` – what customers see: timetable with filters, class pages, tickets, booking form (juniors, health questionnaire), checkout with coupons and gift cards, passes and memberships, gift cards, and “My bookings” to move or cancel.
+- `coach.html` – Alex's side: overview, schedule with attendance, change date/time with notifications, cancel a session, create a class, plans, coupons, gift cards, customers.
+- `wix-map.html` – every feature mapped to its Wix Studio equivalent, plus questions for the build.
+- `booking-data.js`, `book.js`, `coach.js`, `booking.css`, `coach.css` – the prototype's code.
+
+All classes, times and prices are examples. Bookings made in the demo are saved only in the browser that made them, so the customer and coach views stay in step on one device. “Reset demo” in the top bar restores the example data. The yellow “Wix notes” explain how each piece would be built in Wix and can be switched off for a cleaner demo.
+
 ## Files
 - `index.html` – the page
 - `styles.css` – all styling (light and dark mode)

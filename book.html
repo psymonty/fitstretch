@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Book a session | FitStretch (prototype)</title>
+  <meta name="description" content="Prototype of the FitStretch class booking flow: timetable, passes, memberships, gift cards and managing bookings.">
+  <meta name="theme-color" content="#EE5A0F">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="proto-bar">
+    <div class="wrap">
+      <span><strong>Prototype</strong> · example classes, times and prices · no payments are taken</span>
+      <span class="bar-actions">
+        <button type="button" class="chip-btn" data-wix-toggle aria-pressed="true">Wix notes</button>
+        <a class="chip-btn" href="coach.html">Coach view</a>
+        <a class="chip-btn" href="wix-map.html">Wix build map</a>
+        <button type="button" class="chip-btn" data-reset-demo>Reset demo</button>
+      </span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="FitStretch home">
+        <img src="images/logo.png" width="56" height="56" alt="">
+        <span>FitStretch</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-bars" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="index.html#training">Training</a>
+        <a href="index.html#sport">Kettlebell sport</a>
+        <a href="index.html#alex">Alex</a>
+        <a href="index.html#visit">Find us</a>
+        <a class="btn btn-small" href="book.html" aria-current="page">Book a session</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap book-hero">
+      <h1>Book a session</h1>
+      <p>Pick a class, choose how you’d like to pay, and you’re in. Passes and memberships make regular training cheaper.</p>
+      <p class="wix-note"><b>In Wix Studio:</b> this page is the <b>Wix Bookings</b> app. The timetable, class page, booking form and checkout are Wix’s own booking pages, restyled in the Studio editor with FitStretch’s colours and font. Passes and memberships come from the free <b>Wix Pricing Plans</b> app, and gift cards from <b>Wix Gift Cards</b>.</p>
+      <p class="wix-note warn"><b>Check Alex’s plan:</b> taking payments (and paid bookings) needs <b>Wix Studio Standard or higher</b>. Studio Basic can’t accept payments.</p>
+    </section>
+
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Booking sections">
+        <button role="tab" id="tab-timetable" aria-controls="panel-timetable" aria-selected="true">Timetable</button>
+        <button role="tab" id="tab-plans" aria-controls="panel-plans" aria-selected="false" tabindex="-1">Passes &amp; memberships</button>
+        <button role="tab" id="tab-gift" aria-controls="panel-gift" aria-selected="false" tabindex="-1">Gift cards</button>
+        <button role="tab" id="tab-mine" aria-controls="panel-mine" aria-selected="false" tabindex="-1">My bookings <span class="count" id="mine-count" hidden>0</span></button>
+      </div>
+
+      <!-- TIMETABLE -->
+      <section class="panel" id="panel-timetable" role="tabpanel" aria-labelledby="tab-timetable">
+        <div class="filters">
+          <div class="filter-row" id="filter-class" aria-label="Filter by class"><span class="label">Classes</span></div>
+          <div class="filter-row" id="filter-level" aria-label="Filter by level"><span class="label">Level</span></div>
+        </div>
+        <p class="wix-note"><b>In Wix:</b> classes can be grouped into <b>categories</b> that visitors filter by. Filtering by a <i>second</i> thing, like level, isn’t a standard option on Wix’s timetable widget as far as I can find. Options: make level part of each class name, use level as the category, or build this exact list with a little <b>Velo</b> code (Wix’s built-in coding tool, included in Studio).</p>
+
+        <div class="week-nav">
+          <button type="button" class="icon-btn" id="week-prev" aria-label="Previous week">‹</button>
+          <strong id="week-label">This week</strong>
+          <button type="button" class="icon-btn" id="week-next" aria-label="Next week">›</button>
+        </div>
+        <div id="timetable" aria-live="polite"></div>
+        <p class="wix-note"><b>In Wix:</b> regular sessions are <b>Classes</b> (people book one session at a time, with a capacity per session and an optional <b>waitlist</b> when full). The 4-week beginners’ block is a <b>Course</b> (booked once for all dates). Wix’s timetable shows spaces left automatically.</p>
+      </section>
+
+      <!-- PLANS -->
+      <section class="panel" id="panel-plans" role="tabpanel" aria-labelledby="tab-plans" hidden>
+        <div class="plan-balance" id="plan-balance"></div>
+        <div class="cards" id="plan-cards"></div>
+        <p class="wix-note"><b>In Wix:</b> passes are <b>packages</b> and monthly options are <b>memberships</b>, both made in the <b>Pricing Plans</b> app and connected to the classes they cover. Memberships renew automatically. A class can be set so it can <i>only</i> be booked with a plan, which is how Competition Squad works here (Bookwhen’s “customer groups” and members-only tickets).</p>
+        <p class="wix-note warn"><b>Wix limits to know:</b> passes and memberships can’t be used on <b>Courses</b>, discount coupons can’t be applied to plans, and gift cards can’t be used to buy plans.</p>
+      </section>
+
+      <!-- GIFT -->
+      <section class="panel" id="panel-gift" role="tabpanel" aria-labelledby="tab-gift" hidden>
+        <div class="gift-grid">
+          <div>
+            <h2>Give the gift of kettlebell sport</h2>
+            <p>Gift cards can be spent on any single session or course. They’re sent by email on the day you choose.</p>
+            <form id="gift-form" class="form-grid" novalidate>
+              <fieldset class="field" style="border:0;padding:0;margin:0">
+                <legend>Amount</legend>
+                <div class="amounts" id="gift-amounts"></div>
+              </fieldset>
+              <div class="two">
+                <div class="field"><label for="g-to">Recipient’s name</label><input id="g-to" required></div>
+                <div class="field"><label for="g-email">Recipient’s email</label><input id="g-email" type="email" required></div>
+              </div>
+              <div class="two">
+                <div class="field"><label for="g-from">From</label><input id="g-from" required></div>
+                <div class="field"><label for="g-date">Send on</label><input id="g-date" type="date"></div>
+              </div>
+              <div class="field"><label for="g-msg">Message (optional)</label><textarea id="g-msg" rows="3"></textarea></div>
+              <p class="error-msg" id="gift-error" role="alert"></p>
+              <button type="submit" class="btn">Buy gift card</button>
+            </form>
+          </div>
+          <div>
+            <div class="gift-preview" aria-hidden="true">
+              <span style="font-weight:700">FitStretch gift card</span>
+              <span class="amt" id="gift-amt">£50</span>
+              <span id="gift-to-preview">For someone strong</span>
+              <svg viewBox="0 0 608 790" style="--bell:#FFD84A"><use href="#bell"/></svg>
+            </div>
+            <p class="wix-note"><b>In Wix:</b> the <b>Wix Gift Cards</b> app adds this page, emails the card on the chosen date, and lets people redeem it at the bookings checkout. Alex can also issue a card by hand from the dashboard. This replaces Bookwhen’s “vouchers”.</p>
+            <p class="small" style="color:var(--muted);font-size:.9rem">Try one at checkout: <code>GIFT-DEMO50</code> has £50 on it, and <code>WELCOME10</code> takes 10% off a single session.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MINE -->
+      <section class="panel" id="panel-mine" role="tabpanel" aria-labelledby="tab-mine" hidden>
+        <div class="plan-balance" id="mine-balance"></div>
+        <div class="mine" id="mine-list"></div>
+        <p class="wix-note"><b>In Wix:</b> logged-in members see this in their <b>members area</b> (“My Bookings”). People who book without an account get a personal link in their confirmation email to reschedule or cancel within the rules Alex sets (for example, free cancellation up to 24 hours before, with an optional late-cancellation or no-show fee).</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <span class="steps" id="sheet-steps"></span>
+      <button type="button" class="icon-btn" id="sheet-close" aria-label="Close">×</button>
+    </div>
+    <div id="sheet-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <img src="images/logo.png" width="88" height="88" alt="FitStretch Method with Alex Mauro logo" loading="lazy">
+      <p>FitStretch, 9 Clapham Park Road, London SW4 7ST<br>
+        <a href="https://www.instagram.com/alexmauro.fitstretch/" target="_blank" rel="noopener">@alexmauro.fitstretch</a></p>
+      <p class="small">Booking prototype · example data only</p>
+    </div>
+  </footer>
+
+  <!-- Competition (GS) kettlebell icon, traced from a Wolverson GS bell:
+       squared handle window, thick upright horns, grey handle meeting the coloured body,
+       tall pear-shaped body on a flat base. Colour comes from --bell. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="bell-shade" gradientUnits="userSpaceOnUse" x1="126" y1="0" x2="713" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity=".2"/>
+        <stop offset=".22" stop-color="#000" stop-opacity="0"/>
+        <stop offset=".38" stop-color="#fff" stop-opacity=".14"/>
+        <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+      </linearGradient>
+    </defs>
+    <symbol id="bell" viewBox="116 78 608 790">
+      <path fill="var(--bell, currentColor)" d="M146 316C140 420 128 560 126 653C126 740 165 820 240 858Q262 862 300 862H539Q577 862 599 858C674 820 713 740 713 653C711 560 699 420 693 316H582C580 350 554 361 509 362Q419.5 356 330 362C285 361 259 350 257 316Z"/>
+      <path fill="var(--bell-handle, #5F5F5F)" d="M146 316L148 250L160 188C172 128 260 83 372 83H467C579 83 667 128 679 188L691 250L693 316H582L586 250C586 205 499 178 459 178H380C340 178 253 205 253 250L257 316Z"/>
+      <path fill="url(#bell-shade)" d="M146 316C140 420 128 560 126 653C126 740 165 820 240 858Q262 862 300 862H539Q577 862 599 858C674 820 713 740 713 653C711 560 699 420 693 316H582C580 350 554 361 509 362Q419.5 356 330 362C285 361 259 350 257 316ZM146 316L148 250L160 188C172 128 260 83 372 83H467C579 83 667 128 679 188L691 250L693 316H582L586 250C586 205 499 178 459 178H380C340 178 253 205 253 250L257 316Z"/>
+    </symbol>
+  </svg>
+
+  <script src="booking-data.js"></script>
+  <script src="book.js"></script>
+</body>
+</html>

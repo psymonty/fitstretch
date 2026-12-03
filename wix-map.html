@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Wix build map | FitStretch</title>
+  <meta name="theme-color" content="#EE5A0F">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="booking.css">
+  <style>
+    .map-table { width: 100%; border-collapse: collapse; font-size: .97rem; }
+    .map-table th { text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: .6rem; border-bottom: 2px solid var(--line); position: sticky; top: 72px; background: var(--bg); }
+    .map-table td { padding: .75rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .map-table td:first-child { font-weight: 700; width: 24%; }
+    .map-table tr.group td { background: var(--pink-section); font-weight: 800; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+    .st { display: inline-block; font-size: .75rem; font-weight: 800; padding: .15rem .55rem; border-radius: 999px; white-space: nowrap; }
+    .st.yes { background: #DDF5E3; color: #0F3B1E; }
+    .st.diff { background: #DCEBFF; color: #123A6B; }
+    .st.work { background: #FFF0B8; color: #5A4300; }
+    .st.no { background: #FFD9D6; color: #6B1410; }
+    .st.plus { background: var(--plum); color: var(--sun); }
+    .legend { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin: 1rem 0 1.5rem; font-size: .92rem; }
+    .scroll { overflow-x: auto; }
+    .callouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 2rem 0; }
+    .callouts .card h3 { font-size: 1.15rem; }
+    .callouts .card p { margin: 0; color: var(--muted); }
+    @media (max-width: 700px) {
+      .map-table, .map-table tbody, .map-table tr, .map-table td { display: block; width: 100% !important; }
+      .map-table thead { display: none; }
+      .map-table tr { border-bottom: 2px solid var(--line); padding: .5rem 0; }
+      .map-table td { border: 0; padding: .3rem .2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-bar"><div class="wrap"><span><strong>Prototype notes</strong> · for planning the Wix Studio build</span>
+    <span class="bar-actions"><a class="chip-btn" href="book.html">Customer view</a><a class="chip-btn" href="coach.html">Coach view</a><a class="chip-btn" href="index.html">Website</a></span></div></div>
+
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="images/logo.png" width="56" height="56" alt=""><span>FitStretch</span></a>
+  </div></header>
+
+  <main id="main" class="wrap" style="padding:2.5rem 0 4rem">
+    <h1 style="font-size:clamp(2.3rem,5vw,3.6rem);color:var(--accent-text)">Building it in Wix Studio</h1>
+    <p style="font-size:1.15rem;max-width:62ch">How each part of the booking prototype, and each Bookwhen feature Alex liked, would be built with Wix Bookings and its companion apps. Checked against Wix’s help centre in December 2026. Wix changes often, so it’s worth confirming anything marked “workaround” in a test site.</p>
+
+    <div class="callouts">
+      <article class="card"><h3>1. Check the plan first</h3><p>Taking payments for bookings, passes or gift cards needs Wix Studio <strong>Standard or higher</strong>. Studio Basic can’t accept payments. Alex’s 3-year plan should be checked in his Wix account (Settings → Billing &amp; payments).</p></article>
+      <article class="card"><h3>2. Apps to add</h3><p><strong>Wix Bookings</strong> (classes, courses, 1:1s), <strong>Pricing Plans</strong> (passes, memberships), <strong>Wix Gift Cards</strong>, and a <strong>members area</strong> so customers can see their bookings and passes.</p></article>
+      <article class="card"><h3>3. What carries over from the website</h3><p>The colours, font, GS kettlebell icons, photos and copy can all be recreated in Studio. The pace planner can be dropped in as an embed. Booking pages are restyled Wix widgets, so they’ll be close to the prototype but not pixel-identical.</p></article>
+    </div>
+
+    <div class="legend">
+      <span><span class="st yes">Built in</span> works out of the box</span>
+      <span><span class="st diff">Built in, different</span> same result, different screen or wording</span>
+      <span><span class="st work">Workaround</span> doable with a setting combo or a little Velo code</span>
+      <span><span class="st no">Not available</span> no good equivalent</span>
+      <span><span class="st plus">Wix does more</span> better than Bookwhen</span>
+    </div>
+
+    <div class="scroll">
+    <table class="map-table">
+      <thead><tr><th>Feature</th><th>In Wix Studio</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="4">What customers see</td></tr>
+        <tr><td>Timetable of classes with spaces left</td><td>Wix Bookings timetable / class calendar widget</td><td><span class="st yes">Built in</span></td><td>Restyle fonts and colours in the editor. Shows capacity per session.</td></tr>
+        <tr><td>Filter by class type</td><td>Service categories</td><td><span class="st yes">Built in</span></td><td>One category per class (e.g. Group training, Competition, Juniors, Courses).</td></tr>
+        <tr><td>Filter by level as well</td><td>Second filter</td><td><span class="st work">Workaround</span></td><td>Not a standard second filter. Put the level in the class name, use levels as the categories, or build a custom list with Velo.</td></tr>
+        <tr><td>Class page with description, location and dates</td><td>Service page</td><td><span class="st yes">Built in</span></td><td>Optional map, images, staff member. Courses list all their dates.</td></tr>
+        <tr><td>Course booked once for all dates</td><td>Course service</td><td><span class="st yes">Built in</span></td><td>Passes and memberships can’t pay for courses; courses have no waitlist.</td></tr>
+        <tr><td>Different ticket prices (adult, junior)</td><td>Varied pricing</td><td><span class="st yes">Built in</span></td><td>Several price options on one class.</td></tr>
+        <tr><td>Trial ticket for new customers only</td><td>One-use coupon, or a 1-session starter plan</td><td><span class="st work">Workaround</span></td><td>No “new customers only” ticket type. A FIRSTTIME coupon limited to one use per person is the closest match (confirm the usage-limit setting in a test).</td></tr>
+        <tr><td>Members-only ticket / customer groups</td><td>Class bookable only with a pricing plan</td><td><span class="st diff">Built in, different</span></td><td>Joining the plan is what puts someone in the “group”.</td></tr>
+        <tr><td>Booking several people at once (parent + children)</td><td>Booking policy: book each participant separately</td><td><span class="st yes">Built in</span></td><td>Each child gets their own place.</td></tr>
+        <tr><td>Custom booking form (health questionnaire, guardian attending)</td><td>Wix Forms booking form per service</td><td><span class="st yes">Built in</span></td><td>Required tick-boxes, free text, a different form for Juniors.</td></tr>
+        <tr><td>Waitlist when full</td><td>Class waitlist</td><td><span class="st yes">Built in</span></td><td>Set maximum size and how long a place is held. Classes only.</td></tr>
+        <tr><td>Online payment</td><td>Wix checkout (Wix Payments, Stripe, PayPal)</td><td><span class="st yes">Built in</span></td><td>Needs Studio Standard or higher. Pay-in-person can be allowed too.</td></tr>
+        <tr><td>Customer reschedules or cancels</td><td>Members area, or personal link in the email</td><td><span class="st yes">Built in</span></td><td>Within the booking policy’s time limits. Course bookings can’t be moved.</td></tr>
+        <tr><td>Late-cancel or no-show fee</td><td>Booking policy fees</td><td><span class="st plus">Wix does more</span></td><td>Optional; charged to a saved card.</td></tr>
+        <tr><td>Confirmation and reminder messages</td><td>Automatic emails; SMS available</td><td><span class="st yes">Built in</span></td><td>Wording editable.</td></tr>
+
+        <tr class="group"><td colspan="4">Passes, discounts and vouchers</td></tr>
+        <tr><td>Passes (e.g. 5 classes)</td><td>Pricing Plans: package</td><td><span class="st yes">Built in</span></td><td>Set number of sessions, expiry, which classes it covers.</td></tr>
+        <tr><td>Memberships</td><td>Pricing Plans: membership</td><td><span class="st yes">Built in</span></td><td>Recurring monthly payment, optional free trial period.</td></tr>
+        <tr><td>Discount codes</td><td>Coupons</td><td><span class="st yes">Built in</span></td><td>Fixed or %, per service, date range, usage limits. Not usable on plans.</td></tr>
+        <tr><td>Bulk deal (“5 for 4”)</td><td>—</td><td><span class="st no">Not available</span></td><td>Use a pass priced like 4 sessions instead.</td></tr>
+        <tr><td>Vouchers / gift cards</td><td>Wix Gift Cards</td><td><span class="st yes">Built in</span></td><td>Scheduled email delivery, balance tracking, issue by hand. Can’t be used to buy plans.</td></tr>
+
+        <tr class="group"><td colspan="4">Alex’s side</td></tr>
+        <tr><td>Dashboard: bookings, takings, attendance</td><td>Dashboard home, Analytics, booking reports</td><td><span class="st diff">Built in, different</span></td><td>Exportable reports.</td></tr>
+        <tr><td>Schedule list with booked/capacity</td><td>Booking Calendar</td><td><span class="st yes">Built in</span></td><td>Day, week and list views; two-way Google Calendar sync.</td></tr>
+        <tr><td>Create a class with tabs (info, dates, tickets, form, options)</td><td>Create service</td><td><span class="st diff">Built in, different</span></td><td>Same ideas, laid out as one long page with sections.</td></tr>
+        <tr><td>Change a session’s date/time</td><td>Reschedule session on the calendar</td><td><span class="st plus">Wix does more</span></td><td>Offers email and SMS notifications in the same step. Bookwhen doesn’t notify.</td></tr>
+        <tr><td>Cancel a session</td><td>Cancel session</td><td><span class="st yes">Built in</span></td><td>Refund, credit back to plan, notify by email or SMS.</td></tr>
+        <tr><td>Attendance</td><td>Mark attendance, Check-in app</td><td><span class="st yes">Built in</span></td><td>Tablet check-in at the door if wanted.</td></tr>
+        <tr><td>Add someone who paid in person</td><td>Add participant / mark as paid</td><td><span class="st yes">Built in</span></td><td></td></tr>
+        <tr><td>Customer list</td><td>Contacts (CRM) with labels</td><td><span class="st yes">Built in</span></td><td>Email groups with Wix Email Marketing.</td></tr>
+        <tr><td>Manage from phone</td><td>Wix app (owner app)</td><td><span class="st plus">Wix does more</span></td><td>Calendar, bookings, check-in, messages.</td></tr>
+
+        <tr class="group"><td colspan="4">The rest of the website</td></tr>
+        <tr><td>Brand, layout, GS kettlebell icons</td><td>Studio editor, uploaded SVGs</td><td><span class="st yes">Built in</span></td><td>Icons supplied as SVG files from this prototype.</td></tr>
+        <tr><td>Pace planner with beeper</td><td>HTML embed or custom element</td><td><span class="st work">Workaround</span></td><td>Runs inside an embedded frame; needs testing on mobile for sizing and sound.</td></tr>
+        <tr><td>Contact form</td><td>Wix Forms</td><td><span class="st yes">Built in</span></td><td>Replaces the Formspree setup.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 style="margin-top:3rem;font-size:1.8rem">Questions for Alice</h2>
+    <ol style="max-width:70ch">
+      <li>Which Wix Studio plan is the 3-year subscription on (Basic, Standard, Plus)?</li>
+      <li>Has Wix Bookings already been added to the site? Any classes or plans set up?</li>
+      <li>The real timetable: class names, days, times, capacity and prices.</li>
+      <li>Which passes and memberships to sell, and at what price.</li>
+      <li>Cancellation rule (24 hours?) and whether to charge late-cancel or no-show fees.</li>
+      <li>Juniors: age range, price, and the exact wording for the guardian requirement.</li>
+      <li>Health questionnaire: is there an existing PAR-Q form or document?</li>
+      <li>1:1 coaching: bookable online into Alex’s free slots, or enquiry only?</li>
+      <li>Who will update the timetable week to week: Alex, Alice, or both? (Both can be added as collaborators.)</li>
+    </ol>
+  </main>
+</body>
+</html>

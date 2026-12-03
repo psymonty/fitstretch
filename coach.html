@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Coach dashboard | FitStretch (prototype)</title>
+  <meta name="theme-color" content="#2B1A2E">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="booking.css">
+  <link rel="stylesheet" href="coach.css">
+</head>
+<body class="coach">
+  <div class="proto-bar">
+    <div class="wrap">
+      <span><strong>Prototype</strong> · Alex’s side of the booking system · example data</span>
+      <span class="bar-actions">
+        <button type="button" class="chip-btn" data-wix-toggle aria-pressed="true">Wix notes</button>
+        <a class="chip-btn" href="book.html">Customer view</a>
+        <a class="chip-btn" href="wix-map.html">Wix build map</a>
+        <button type="button" class="chip-btn" data-reset-demo>Reset demo</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="app">
+    <aside class="side" aria-label="Dashboard menu">
+      <a class="side-brand" href="index.html"><img src="images/logo.png" width="40" height="40" alt=""><span>FitStretch<small>Coach dashboard</small></span></a>
+      <nav class="side-nav" id="side-nav">
+        <button type="button" data-view="dashboard">Overview</button>
+        <button type="button" data-view="schedule">Schedule</button>
+        <button type="button" data-view="classes">Classes</button>
+        <button type="button" data-view="plans">Passes &amp; memberships</button>
+        <button type="button" data-view="discounts">Coupons &amp; gift cards</button>
+        <button type="button" data-view="customers">Customers</button>
+      </nav>
+      <p class="wix-note" style="margin:1rem .75rem">This sidebar stands in for Alex’s <b>Wix dashboard</b> (and the free <b>Wix app</b> on his phone, which does most of the same things).</p>
+    </aside>
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-head"><span class="steps" id="sheet-steps"></span><button type="button" class="icon-btn" id="sheet-close" aria-label="Close">×</button></div>
+    <div id="sheet-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Competition (GS) kettlebell icon, traced from a Wolverson GS bell:
+       squared handle window, thick upright horns, grey handle meeting the coloured body,
+       tall pear-shaped body on a flat base. Colour comes from --bell. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="bell-shade" gradientUnits="userSpaceOnUse" x1="126" y1="0" x2="713" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity=".2"/>
+        <stop offset=".22" stop-color="#000" stop-opacity="0"/>
+        <stop offset=".38" stop-color="#fff" stop-opacity=".14"/>
+        <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+      </linearGradient>
+    </defs>
+    <symbol id="bell" viewBox="116 78 608 790">
+      <path fill="var(--bell, currentColor)" d="M146 316C140 420 128 560 126 653C126 740 165 820 240 858Q262 862 300 862H539Q577 862 599 858C674 820 713 740 713 653C711 560 699 420 693 316H582C580 350 554 361 509 362Q419.5 356 330 362C285 361 259 350 257 316Z"/>
+      <path fill="var(--bell-handle, #5F5F5F)" d="M146 316L148 250L160 188C172 128 260 83 372 83H467C579 83 667 128 679 188L691 250L693 316H582L586 250C586 205 499 178 459 178H380C340 178 253 205 253 250L257 316Z"/>
+      <path fill="url(#bell-shade)" d="M146 316C140 420 128 560 126 653C126 740 165 820 240 858Q262 862 300 862H539Q577 862 599 858C674 820 713 740 713 653C711 560 699 420 693 316H582C580 350 554 361 509 362Q419.5 356 330 362C285 361 259 350 257 316ZM146 316L148 250L160 188C172 128 260 83 372 83H467C579 83 667 128 679 188L691 250L693 316H582L586 250C586 205 499 178 459 178H380C340 178 253 205 253 250L257 316Z"/>
+    </symbol>
+  </svg>
+
+  <script src="booking-data.js"></script>
+  <script src="coach.js"></script>
+</body>
+</html>
