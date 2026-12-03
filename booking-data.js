@@ -357,22 +357,9 @@ const FS = (() => {
   };
 })();
 
-/* Wix notes toggle shared by the prototype pages */
-(() => {
-  const KEY = "fitstretch-wix-notes";
-  const apply = on => {
-    document.documentElement.classList.toggle("show-wix", on);
-    document.querySelectorAll("[data-wix-toggle]").forEach(b => { b.setAttribute("aria-pressed", String(on)); });
-  };
-  let on = true;
-  try { on = localStorage.getItem(KEY) !== "off"; } catch (e) {}
-  document.addEventListener("DOMContentLoaded", () => {
-    apply(on);
-    document.querySelectorAll("[data-wix-toggle]").forEach(b => b.addEventListener("click", () => {
-      on = !on; apply(on); try { localStorage.setItem(KEY, on ? "on" : "off"); } catch (e) {}
-    }));
-    document.querySelectorAll("[data-reset-demo]").forEach(b => b.addEventListener("click", () => {
-      if (confirm("Reset the demo? This clears test bookings and restores the example timetable.")) { FS.reset(); location.reload(); }
-    }));
-  });
-})();
+/* Reset button shared by the prototype pages */
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-reset-demo]").forEach(b => b.addEventListener("click", () => {
+    if (confirm("Reset the demo? This clears test bookings and restores the example timetable.")) { FS.reset(); location.reload(); }
+  }));
+});

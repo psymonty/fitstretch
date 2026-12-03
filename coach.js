@@ -6,7 +6,7 @@
   const { money, fmtTime, fmtDay, fmtLong } = FS;
   const bell = c => `<svg viewBox="0 0 608 790" style="--bell:${c}" aria-hidden="true"><use href="#bell"/></svg>`;
   const main = $("#main");
-  const note = (html, cls = "") => `<p class="wix-note ${cls}">${html}</p>`;
+  const note = (html, cls = "") => ``;
 
   let toastTimer;
   const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 4000); };
@@ -49,7 +49,6 @@
         <div class="stat"><b>${st.attended}</b><span>Places attended</span></div>
         <div class="stat"><b>${st.cancelled}</b><span>Cancellations</span></div>
       </div>
-      ${note("<b>In Wix:</b> the dashboard home and <b>Analytics</b> show bookings, sales and attendance, and booking reports can be exported. The layout won’t look exactly like this, but the numbers are all there.")}
       <div class="grid-2">
         <section class="panel-box"><h2>Coming up</h2>
           ${up.map(x => { const sv = FS.svc(x.serviceId); const n = FS.bookedCount(x); const pct = Math.min(100, Math.round(n / x.capacity * 100));
@@ -93,7 +92,6 @@
         <button type="button" class="btn" id="new-class">Create a class</button></div>
       <div class="sched-grid">
         <section class="panel-box sched-scroll"><table class="sched-table"><thead><tr><th>Day</th><th>Time</th><th>Class</th><th style="text-align:right">Booked</th></tr></thead><tbody>${rows}</tbody></table>
-          ${note("<b>In Wix:</b> this is the <b>Booking Calendar</b> (day, week or list view). It can sync both ways with Alex’s Google Calendar.")}
         </section>
         <section class="panel-box detail" id="detail"></section>
       </div>`;
@@ -126,8 +124,7 @@
           <span><span class="who">${esc(p.name)}</span><br><span class="info">${p.junior ? `Age ${p.age} · guardian: ${esc(b.customer.name)}` : esc(ticketLabel(b.ticket))}${b.amount ? " · " + money(b.amount) : ""}</span></span>
           <span class="badges">${b.source === "you" ? '<span class="badge you">Demo booking</span>' : ""}${p.junior ? '<span class="badge">Junior</span>' : ""}${b.health ? '<span class="badge ok">Health form ✓</span>' : '<span class="badge warn">No health form</span>'}</span></li>`)).join("") || '<li style="grid-template-columns:1fr"><span class="info">No bookings yet.</span></li>'}
       </ul>
-      ${wl.length ? `<h3 style="font-size:1.05rem;margin-top:1.25rem">Waitlist (${wl.length})</h3><ul class="roster">${wl.map((w, i) => `<li style="grid-template-columns:auto 1fr"><span class="badge">${i + 1}</span><span class="who">${esc(w.name)}</span></li>`).join("")}</ul>` : ""}
-      ${note("<b>In Wix:</b> tick off attendance from the participant list, or use the <b>Check-in</b> app on a tablet at the door. Booking-form answers (health tick-box, injuries, junior ages) are visible on each booking.")}`;
+      ${wl.length ? `<h3 style="font-size:1.05rem;margin-top:1.25rem">Waitlist (${wl.length})</h3><ul class="roster">${wl.map((w, i) => `<li style="grid-template-columns:auto 1fr"><span class="badge">${i + 1}</span><span class="who">${esc(w.name)}</span></li>`).join("")}</ul>` : ""}`;
     $$("[data-att]", el).forEach(c => c.addEventListener("change", () => { FS.setAttendance(c.dataset.att, c.checked); toast(c.checked ? "Marked as attended." : "Attendance removed."); }));
     if (s.cancelled) return;
     $("#t-move").addEventListener("click", () => moveSession(s));
@@ -140,7 +137,6 @@
       <p>To ${roster.length} booking${roster.length === 1 ? "" : "s"} for ${esc(sv.name)}, ${esc(fmtDay(s.start))}.</p>
       <div class="field"><label for="em-sub">Subject</label><input id="em-sub" value="${esc(sv.name)} this ${esc(new Date(s.start).toLocaleDateString("en-GB", { weekday: "long" }))}"></div>
       <div class="field"><label for="em-body">Message</label><textarea id="em-body" rows="5">Hi all, quick note before the session…</textarea></div>
-      ${note("<b>In Wix:</b> message a session’s participants from the calendar, or send branded newsletters with <b>Wix Email Marketing</b> to any group of contacts.")}
       </div><div class="sheet-foot"><span></span><button type="button" class="btn" id="em-send">Send</button></div>`, "Message"));
     $("#t-email").addEventListener("click", () => setTimeout(() => $("#em-send")?.addEventListener("click", () => { sheet.close(); toast(`Email sent to ${roster.length} booking${roster.length === 1 ? "" : "s"} (demo).`); }), 0));
   }
@@ -156,7 +152,6 @@
       <p>Everyone booked (${n}) moves with the session.</p>
       <label class="check-row"><input type="checkbox" id="mv-email" checked> Email everyone booked about the change</label>
       <label class="check-row"><input type="checkbox" id="mv-sms"> Also send a text message</label>
-      ${note("<b>Better than Bookwhen:</b> Bookwhen’s change date/time doesn’t notify attendees (its own screen says so). In Wix, rescheduling a session from the calendar offers <b>email and SMS notifications</b> in the same step.", "plus")}
     </div><div class="sheet-foot"><button type="button" class="btn-plain" id="mv-cancel">Cancel</button><button type="button" class="btn" id="mv-save">Save change</button></div>`, "Reschedule");
     $("#mv-cancel").addEventListener("click", () => sheet.close());
     $("#mv-save").addEventListener("click", () => {
@@ -175,7 +170,6 @@
       <label class="check-row"><input type="checkbox" id="cs-refund" checked> Refund card payments and credit sessions back to passes</label>
       <label class="check-row"><input type="checkbox" id="cs-notify" checked> Email everyone booked</label>
       <div class="field"><label for="cs-msg">Message</label><textarea id="cs-msg" rows="3">Sorry, this session can’t go ahead. Your payment has been refunded or your session credited back.</textarea></div>
-      ${note("<b>In Wix:</b> cancelling a session from the Booking Calendar can notify everyone by email or text, refund payments, and credit sessions back to a pass, all from one screen.")}
     </div><div class="sheet-foot"><button type="button" class="btn-plain" id="cs-keep">Keep session</button><button type="button" class="btn" id="cs-go">Cancel session</button></div>`, "Cancel session");
     $("#cs-keep").addEventListener("click", () => sheet.close());
     $("#cs-go").addEventListener("click", () => { const c = FS.cancelSession(s.id, { refund: $("#cs-refund").checked, notify: $("#cs-notify").checked }); sheet.close(); schedule(); toast(`Session cancelled. ${c} booking${c === 1 ? "" : "s"} handled.`); });
@@ -189,8 +183,7 @@
       <div class="page-head"><div><h1>Classes</h1><p>Everything people can book.</p></div><button type="button" class="btn" id="new-class">Create a class</button></div>
       <div class="list-rows">${sv.map(s => { const next = FS.upcoming().find(x => x.serviceId === s.id);
         return `<article class="row-card">${bell(s.bell)}<div><h3>${esc(s.name)}</h3><p>${s.type === "course" ? "Course" : "Class"} · ${esc(s.level)} · ${s.duration} min · up to ${s.capacity}${next ? " · next " + esc(fmtDay(next.start)) : ""}</p></div>
-        <div class="r">${s.membersOnly ? "Members only" : s.price != null ? money(s.price) + (s.type === "course" ? " course" : " / session") : ""}</div></article>`; }).join("")}</div>
-      ${note("<b>In Wix:</b> each of these is a <b>service</b> in Wix Bookings, set up as a Class, a Course or an Appointment (1:1 coaching would be an Appointment that people book into Alex’s free slots).")}`;
+        <div class="r">${s.membersOnly ? "Members only" : s.price != null ? money(s.price) + (s.type === "course" ? " course" : " / session") : ""}</div></article>`; }).join("")}</div>`;
     $("#new-class").addEventListener("click", () => createClass());
   }
 
@@ -218,39 +211,33 @@
           <div class="field"><label for="cc-blurb">Description</label><textarea id="cc-blurb" rows="4" placeholder="What happens in this session and who it’s for">${esc(draft.blurb)}</textarea></div>
           <div class="two"><div class="field"><label for="cc-type">Type</label><select id="cc-type"><option value="class" ${draft.type === "class" ? "selected" : ""}>Class (book one session at a time)</option><option value="course" ${draft.type === "course" ? "selected" : ""}>Course (book all dates at once)</option></select></div>
           <div class="field"><label for="cc-level">Level</label><select id="cc-level">${["Beginner", "Intermediate", "Advanced", "All levels"].map(l => `<option ${draft.level === l ? "selected" : ""}>${l}</option>`).join("")}</select></div></div>
-          <div class="field"><label for="cc-bell">Bell colour on the timetable</label><select id="cc-bell">${colors.map(([c, n]) => `<option value="${c}" ${draft.bell === c ? "selected" : ""}>${n}</option>`).join("")}</select></div>
-          ${note("<b>In Wix:</b> name, description, image, category and staff member are on the service’s <b>General info</b> tab. Location is set once and reused.")}</div>`,
+          <div class="field"><label for="cc-bell">Bell colour on the timetable</label><select id="cc-bell">${colors.map(([c, n]) => `<option value="${c}" ${draft.bell === c ? "selected" : ""}>${n}</option>`).join("")}</select></div></div>`,
         () => `<div class="form-grid" style="max-width:640px">
           <div class="two"><div class="field"><label for="cc-dur">Length (minutes)</label><input id="cc-dur" type="number" min="15" step="15" value="${draft.duration}"></div>
           <div class="field"><label for="cc-weeks">Repeat for (weeks)</label><input id="cc-weeks" type="number" min="1" max="12" value="${draft.weeks}"></div></div>
           <p class="section-label" style="margin:0">Weekly times</p>
           <div class="slots-list">${draft.slots.map((s, i) => `<div class="slot-row"><div class="field"><label>Day</label><select>${days.map((d, j) => `<option value="${j}" ${s.day === j ? "selected" : ""}>${d}</option>`).join("")}</select></div>
             <div class="field"><label>Start</label><input type="time" step="900" value="${s.time}"></div><button type="button" class="btn-tool" data-rm="${i}" aria-label="Remove this time">Remove</button></div>`).join("")}</div>
-          <button type="button" class="btn-tool" id="add-slot" style="justify-self:start">+ Add another time</button>
-          ${note("<b>In Wix:</b> class sessions are scheduled on the <b>Booking Calendar</b> as repeating sessions, and single sessions can then be moved or cancelled one at a time.")}</div>`,
+          <button type="button" class="btn-tool" id="add-slot" style="justify-self:start">+ Add another time</button></div>`,
         () => `<div class="form-grid" style="max-width:640px">
           <div class="two"><div class="field"><label for="cc-cap">Spaces per session</label><input id="cc-cap" type="number" min="1" value="${draft.capacity}"></div>
           <div class="field"><label for="cc-price">Single-session price (£)</label><input id="cc-price" type="number" min="0" step="0.5" value="${draft.price ?? ""}" placeholder="Leave empty for members only"></div></div>
           <fieldset class="field" style="border:0;padding:0;margin:0"><legend>Passes and memberships that cover this class</legend>
-            ${FS.state.plans.map(p => `<label class="check-row"><input type="checkbox" data-plan="${p.id}" ${draft.plans.includes(p.id) ? "checked" : ""}> ${esc(p.name)}</label>`).join("")}</fieldset>
-          ${note("<b>In Wix:</b> the <b>Price &amp; payment</b> section sets a fixed price, varied prices (e.g. adult and junior), or “plan only”. Ticking plans here is the same as connecting <b>pricing plans</b> to the service.")}
-          ${note("<b>Courses:</b> Wix won’t let passes or memberships pay for a Course, so leave plans unticked for courses.", "warn")}</div>`,
+            ${FS.state.plans.map(p => `<label class="check-row"><input type="checkbox" data-plan="${p.id}" ${draft.plans.includes(p.id) ? "checked" : ""}> ${esc(p.name)}</label>`).join("")}</fieldset></div>`,
         () => `<div style="max-width:640px">
           <p>Name and email are always asked for. Choose the extra questions for this class.</p>
           ${sw("phone", "Mobile number", "So Alex can text about last-minute changes", draft.fields.phone)}
           ${sw("exp", "Kettlebell experience", "New / trains / has competed", draft.fields.exp)}
           ${sw("inj", "Injuries or health conditions", "Free text", draft.fields.inj)}
           ${sw("health", "Health questionnaire tick-box", "Required, links to the PAR-Q", draft.fields.health)}
-          ${sw("guardian", "Parent or guardian will attend", "Required tick-box, for Juniors sessions", draft.fields.guardian)}
-          ${note("<b>In Wix:</b> booking forms are built in <b>Wix Forms</b>: add fields, make them required, and attach a different form to each service.")}</div>`,
+          ${sw("guardian", "Parent or guardian will attend", "Required tick-box, for Juniors sessions", draft.fields.guardian)}</div>`,
         () => `<div class="form-grid" style="max-width:640px">
           <div class="two"><div class="field"><label for="cc-cancel">Free cancellation up to</label><select id="cc-cancel">${[2, 12, 24, 48].map(h => `<option value="${h}" ${draft.cancelHrs === h ? "selected" : ""}>${h} hours before</option>`).join("")}</select></div>
-          <div class="field"><label for="cc-wl">Waitlist size when full</label><input id="cc-wl" type="number" min="0" value="${draft.waitlist}"></div></div>
-          ${note("<b>In Wix:</b> a <b>booking policy</b> holds these rules: cancellation and rescheduling windows, late-cancel and no-show fees, how far ahead people can book, waitlists, and whether a parent can book several children separately. One policy can be shared by many classes.")}</div>`
+          <div class="field"><label for="cc-wl">Waitlist size when full</label><input id="cc-wl" type="number" min="0" value="${draft.waitlist}"></div></div></div>`
       ][tab]();
 
       main.innerHTML = `
-        <div class="page-head"><div><h1>Create a class</h1><p>Five short sections, like Bookwhen’s “new entry”.</p></div>
+        <div class="page-head"><div><h1>Create a class</h1><p>Five short sections: details, times, prices, booking form and rules.</p></div>
           <div style="display:flex;gap:.5rem"><button type="button" class="btn btn-ghost" id="cc-back">Cancel</button><button type="button" class="btn" id="cc-save">Save &amp; publish</button></div></div>
         <div class="subtabs" role="tablist">${tabs.map((t, i) => `<button type="button" role="tab" aria-selected="${i === tab}" data-tab="${i}">${t}</button>`).join("")}</div>
         ${body}
@@ -284,9 +271,7 @@
       <div class="page-head"><div><h1>Passes &amp; memberships</h1><p>Sell blocks of sessions or a monthly membership.</p></div><button type="button" class="btn" id="new-plan">New plan</button></div>
       <div class="list-rows">${FS.state.plans.map(p => `<article class="row-card">${bell(p.kind === "membership" ? "#FFD84A" : "#F28A1E")}<div><h3>${esc(p.name)}</h3>
         <p>${p.kind === "membership" ? "Membership · renews monthly" : `Pass · ${p.sessions} sessions · valid ${p.validDays} days`} · covers ${FS.state.services.filter(s => s.plans.includes(p.id)).map(s => esc(s.name)).join(", ") || "no classes yet"}</p></div>
-        <div class="r">${money(p.price)}${p.kind === "membership" ? "/mo" : ""}<br><small style="font-weight:500;color:var(--muted)">${sold(p.id)} sold</small></div></article>`).join("")}</div>
-      ${note("<b>In Wix:</b> these are made in the <b>Pricing Plans</b> app: <b>packages</b> (a set number of sessions) and <b>memberships</b> (unlimited for a period, with automatic renewal). Bookwhen’s “customer groups” are covered by making a class bookable only with a particular plan.")}
-      ${note("Plans can’t be paid for with gift cards, and coupons don’t apply to them. Plans don’t work with Courses.", "warn")}`;
+        <div class="r">${money(p.price)}${p.kind === "membership" ? "/mo" : ""}<br><small style="font-weight:500;color:var(--muted)">${sold(p.id)} sold</small></div></article>`).join("")}</div>`;
     $("#new-plan").addEventListener("click", () => {
       openSheet(`<form id="np" class="sheet-body form-grid" novalidate><h2 id="sheet-title">New plan</h2>
         <div class="field"><label for="np-name">Name</label><input id="np-name" placeholder="e.g. 3-class starter pass"></div>
@@ -312,11 +297,8 @@
     main.innerHTML = `
       <div class="page-head"><div><h1>Coupons &amp; gift cards</h1><p>Discount codes and gift cards for bookings.</p></div><button type="button" class="btn" id="new-coupon">New coupon</button></div>
       <div class="grid-2">
-        <section class="panel-box"><h2>Coupons</h2><div class="list-rows">${FS.state.coupons.map(c => `<article class="row-card" style="grid-template-columns:1fr auto"><div><h3>${esc(c.code)}</h3><p>${esc(c.note)}</p></div><div class="r">${c.percent}% off<br><small style="font-weight:500;color:var(--muted)">used ${c.uses}×</small></div></article>`).join("")}</div>
-          ${note("<b>In Wix:</b> <b>Coupons</b> can be a fixed amount or a percentage, for all services or one, with start and end dates and usage limits. A one-use FIRSTTIME coupon is the closest match to Bookwhen’s trial ticket.")}
-          ${note("Bookwhen’s “5 for 4” bulk-booking deal has no direct Wix equivalent. A 5-class pass priced like 4 sessions does the same job.", "warn")}</section>
-        <section class="panel-box"><h2>Gift cards</h2><div class="list-rows">${FS.state.giftCards.slice().reverse().map(g => `<article class="row-card" style="grid-template-columns:1fr auto"><div><h3>${esc(g.code)}</h3><p>For ${esc(g.to)} from ${esc(g.from)}</p></div><div class="r">${money(g.balance)} left<br><small style="font-weight:500;color:var(--muted)">of ${money(g.amount)}</small></div></article>`).join("")}</div>
-          ${note("<b>In Wix:</b> <b>Wix Gift Cards</b> tracks every card’s balance. Alex can also issue one by hand, for a prize or an apology.")}</section>
+        <section class="panel-box"><h2>Coupons</h2><div class="list-rows">${FS.state.coupons.map(c => `<article class="row-card" style="grid-template-columns:1fr auto"><div><h3>${esc(c.code)}</h3><p>${esc(c.note)}</p></div><div class="r">${c.percent}% off<br><small style="font-weight:500;color:var(--muted)">used ${c.uses}×</small></div></article>`).join("")}</div></section>
+        <section class="panel-box"><h2>Gift cards</h2><div class="list-rows">${FS.state.giftCards.slice().reverse().map(g => `<article class="row-card" style="grid-template-columns:1fr auto"><div><h3>${esc(g.code)}</h3><p>For ${esc(g.to)} from ${esc(g.from)}</p></div><div class="r">${money(g.balance)} left<br><small style="font-weight:500;color:var(--muted)">of ${money(g.amount)}</small></div></article>`).join("")}</div></section>
       </div>`;
     $("#new-coupon").addEventListener("click", () => {
       openSheet(`<form id="nc" class="sheet-body form-grid" novalidate><h2 id="sheet-title">New coupon</h2>
@@ -352,8 +334,7 @@
       <div class="page-head"><div><h1>Customers</h1><p>${rows.length} people have booked.</p></div></div>
       <section class="panel-box sched-scroll"><table class="cust-table"><thead><tr><th>Name</th><th>Bookings</th><th>Attended</th><th>Last visit</th><th></th></tr></thead><tbody>
         ${rows.map(c => `<tr><td><strong>${esc(c.name)}</strong></td><td>${c.bookings}</td><td>${c.attended}</td><td>${c.last ? esc(fmtDay(c.last)) : "–"}</td><td>${c.junior ? '<span class="badge">Junior parent</span> ' : ""}${c.demo ? '<span class="badge you">Demo</span>' : ""}</td></tr>`).join("")}
-      </tbody></table></section>
-      ${note("<b>In Wix:</b> everyone who books becomes a <b>contact</b> with their booking history, plans and form answers. Contacts can be labelled (e.g. “Squad”, “Juniors”) and emailed in groups with Wix Email Marketing.")}`;
+      </tbody></table></section>`;
   }
 
   /* ---------- start ---------- */

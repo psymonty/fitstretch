@@ -21,9 +21,7 @@
     <div class="wrap">
       <span><strong>Prototype</strong> · example classes, times and prices · no payments are taken</span>
       <span class="bar-actions">
-        <button type="button" class="chip-btn" data-wix-toggle aria-pressed="true">Wix notes</button>
         <a class="chip-btn" href="coach.html">Coach view</a>
-        <a class="chip-btn" href="wix-map.html">Wix build map</a>
         <button type="button" class="chip-btn" data-reset-demo>Reset demo</button>
       </span>
     </div>
@@ -53,8 +51,6 @@
     <section class="wrap book-hero">
       <h1>Book a session</h1>
       <p>Pick a class, choose how you’d like to pay, and you’re in. Passes and memberships make regular training cheaper.</p>
-      <p class="wix-note"><b>In Wix Studio:</b> this page is the <b>Wix Bookings</b> app. The timetable, class page, booking form and checkout are Wix’s own booking pages, restyled in the Studio editor with FitStretch’s colours and font. Passes and memberships come from the free <b>Wix Pricing Plans</b> app, and gift cards from <b>Wix Gift Cards</b>.</p>
-      <p class="wix-note warn"><b>Check Alex’s plan:</b> taking payments (and paid bookings) needs <b>Wix Studio Standard or higher</b>. Studio Basic can’t accept payments.</p>
     </section>
 
     <div class="wrap">
@@ -71,7 +67,6 @@
           <div class="filter-row" id="filter-class" aria-label="Filter by class"><span class="label">Classes</span></div>
           <div class="filter-row" id="filter-level" aria-label="Filter by level"><span class="label">Level</span></div>
         </div>
-        <p class="wix-note"><b>In Wix:</b> classes can be grouped into <b>categories</b> that visitors filter by. Filtering by a <i>second</i> thing, like level, isn’t a standard option on Wix’s timetable widget as far as I can find. Options: make level part of each class name, use level as the category, or build this exact list with a little <b>Velo</b> code (Wix’s built-in coding tool, included in Studio).</p>
 
         <div class="week-nav">
           <button type="button" class="icon-btn" id="week-prev" aria-label="Previous week">‹</button>
@@ -79,15 +74,12 @@
           <button type="button" class="icon-btn" id="week-next" aria-label="Next week">›</button>
         </div>
         <div id="timetable" aria-live="polite"></div>
-        <p class="wix-note"><b>In Wix:</b> regular sessions are <b>Classes</b> (people book one session at a time, with a capacity per session and an optional <b>waitlist</b> when full). The 4-week beginners’ block is a <b>Course</b> (booked once for all dates). Wix’s timetable shows spaces left automatically.</p>
       </section>
 
       <!-- PLANS -->
       <section class="panel" id="panel-plans" role="tabpanel" aria-labelledby="tab-plans" hidden>
         <div class="plan-balance" id="plan-balance"></div>
         <div class="cards" id="plan-cards"></div>
-        <p class="wix-note"><b>In Wix:</b> passes are <b>packages</b> and monthly options are <b>memberships</b>, both made in the <b>Pricing Plans</b> app and connected to the classes they cover. Memberships renew automatically. A class can be set so it can <i>only</i> be booked with a plan, which is how Competition Squad works here (Bookwhen’s “customer groups” and members-only tickets).</p>
-        <p class="wix-note warn"><b>Wix limits to know:</b> passes and memberships can’t be used on <b>Courses</b>, discount coupons can’t be applied to plans, and gift cards can’t be used to buy plans.</p>
       </section>
 
       <!-- GIFT -->
@@ -121,7 +113,6 @@
               <span id="gift-to-preview">For someone strong</span>
               <svg viewBox="0 0 608 790" style="--bell:#FFD84A"><use href="#bell"/></svg>
             </div>
-            <p class="wix-note"><b>In Wix:</b> the <b>Wix Gift Cards</b> app adds this page, emails the card on the chosen date, and lets people redeem it at the bookings checkout. Alex can also issue a card by hand from the dashboard. This replaces Bookwhen’s “vouchers”.</p>
             <p class="small" style="color:var(--muted);font-size:.9rem">Try one at checkout: <code>GIFT-DEMO50</code> has £50 on it, and <code>WELCOME10</code> takes 10% off a single session.</p>
           </div>
         </div>
@@ -131,7 +122,6 @@
       <section class="panel" id="panel-mine" role="tabpanel" aria-labelledby="tab-mine" hidden>
         <div class="plan-balance" id="mine-balance"></div>
         <div class="mine" id="mine-list"></div>
-        <p class="wix-note"><b>In Wix:</b> logged-in members see this in their <b>members area</b> (“My Bookings”). People who book without an account get a personal link in their confirmation email to reschedule or cancel within the rules Alex sets (for example, free cancellation up to 24 hours before, with an optional late-cancellation or no-show fee).</p>
       </section>
     </div>
   </main>

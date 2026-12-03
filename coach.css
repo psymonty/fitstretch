@@ -23,7 +23,6 @@ body.coach { background: var(--bg); }
   .side-brand { padding-bottom: .5rem; }
   .side-nav { display: flex; overflow-x: auto; gap: .3rem; scrollbar-width: none; }
   .side-nav button { white-space: nowrap; padding: .5rem .75rem; font-size: .92rem; }
-  .side .wix-note { display: none !important; }
 }
 
 .panel-box { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.25rem; }

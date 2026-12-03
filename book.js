@@ -151,7 +151,6 @@
           <p>Comfortable clothes, flat shoes or bare feet, chalk if you have it, and water. Bells are provided.</p>
           <p>Cancel or move your booking free of charge up to 24 hours before the session. Later cancellations aren’t refunded or credited.</p>
         </details>
-        <p class="wix-note"><b>In Wix:</b> this is the Wix Bookings <b>service page</b>: description, image, location (with an optional map), staff member and the session’s capacity. The policy text comes from a Wix <b>booking policy</b>, which can also enforce the 24-hour rule.</p>
 
         ${full ? waitlistHtml() : `
         <p class="section-label">Choose a ticket</p>
@@ -162,12 +161,9 @@
               ${t.link ? `<br><button type="button" class="btn-plain" data-goto-plans>See memberships</button>` : ""}</span>
             <span class="t-price">${t.price == null ? "" : t.price === 0 ? "Included" : money(t.price)}</span></label>`).join("")}
         </div>
-        <p class="wix-note"><b>In Wix:</b> “Single session” and a separate junior price are Wix’s <b>varied pricing</b> options on one class. “Use your pass” appears automatically for anyone with a matching <b>pricing plan</b>.</p>
-        <p class="wix-note warn"><b>Workaround needed:</b> Wix has no ticket that’s limited to new customers like Bookwhen’s “trial ticket”. The usual approach is a <b>one-use-per-person coupon</b> (e.g. FIRSTTIME) or a <b>one-session starter plan</b>. Worth testing which feels better.</p>
         ${svc.type === "course" || !firstOk ? "" : `
         <p class="section-label">${svc.juniors ? "Juniors attending" : "How many people?"}</p>
-        <div class="stepper" aria-label="Number of people"><button type="button" data-q="-1" aria-label="One fewer">−</button><span id="qty" aria-live="polite">1</span><button type="button" data-q="1" aria-label="One more">+</button></div>
-        <p class="wix-note"><b>In Wix:</b> the booking policy option <b>“Book each participant separately”</b> lets a parent book two children into one class, each with their own place.</p>`}
+        <div class="stepper" aria-label="Number of people"><button type="button" data-q="-1" aria-label="One fewer">−</button><span id="qty" aria-live="polite">1</span><button type="button" data-q="1" aria-label="One more">+</button></div>`}
         `}
       </div>
       ${full || !firstOk ? "" : `<div class="sheet-foot"><span class="total" id="detail-total"></span><button type="button" class="btn" id="to-details">Continue</button></div>`}`;
@@ -201,8 +197,7 @@
         <div class="field"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" value="${esc(FS.state.me.email)}"></div></div>
         <p class="error-msg" id="wl-err" role="alert"></p>
         <button class="btn" type="submit">Join the waitlist</button>
-      </form>
-      <p class="wix-note plus"><b>In Wix:</b> class <b>waitlists</b> are built in. Alex sets the waitlist size and how long a freed-up place is held for the next person.</p>`;
+      </form>`;
   }
   function wireWaitlist(sessionId) {
     $("#wl-form").addEventListener("submit", e => {
@@ -245,12 +240,11 @@
         <label class="check-row"><input type="checkbox" id="c-privacy"> I agree to the privacy policy and booking terms.</label>
         <label class="check-row"><input type="checkbox" id="c-news"> Send me news about events and competitions (optional).</label>
         <p class="error-msg" id="details-err" role="alert"></p>
-        <p class="wix-note"><b>In Wix:</b> every service has its own <b>booking form</b>, built with Wix Forms. Alex can add questions, make them required, and use a different form for Juniors. The health questionnaire can be a linked PDF or its own Wix form, with a required tick-box like this one.</p>
       </div>
       <div class="sheet-foot"><button type="button" class="btn-plain" id="back-1">Back</button><button type="submit" class="btn">Continue to payment</button></div>
       </form>`, "Step 2 of 3 · Details");
 
-    $("#parq-link").addEventListener("click", e => { e.preventDefault(); alert("In the live site this opens the PAR-Q health questionnaire (a PDF or a Wix form)."); });
+    $("#parq-link").addEventListener("click", e => { e.preventDefault(); alert("In the live site this opens the PAR-Q health questionnaire."); });
     $("#back-1").addEventListener("click", () => openClass(flow.sessionId));
     $("#details-form").addEventListener("submit", e => {
       e.preventDefault();
@@ -299,7 +293,6 @@
           <p class="demo-note">Demo only. No card details are collected and nothing is charged.</p>
         </div>
         ${note || ""}
-        <p class="wix-note"><b>In Wix:</b> this is Wix’s secure <b>checkout</b>. Payments go through Wix Payments, Stripe or PayPal (cards, Apple Pay, Google Pay). Discount <b>coupons</b> and <b>gift cards</b> are entered in the same box. Alex can also allow “pay in person” for some classes.</p>
       </div>
       <div class="sheet-foot">${back ? `<button type="button" class="btn-plain" id="pay-back">Back</button>` : "<span></span>"}<button type="button" class="btn" id="pay"></button></div>`, stepLabel);
 
@@ -358,7 +351,6 @@
             <button type="button" class="btn btn-ghost" id="go-mine">View my bookings</button>
           </div>
         </div>
-        <p class="wix-note"><b>In Wix:</b> confirmation and reminder emails are sent automatically, and the wording can be edited to match Alex’s voice. Text-message reminders can also be switched on. The booking appears straight away in Alex’s Wix calendar and the Wix app on his phone.</p>
       </div>`, "Booked");
     $("#ics").addEventListener("click", () => {
       const blob = new Blob([FS.ics(b)], { type: "text/calendar" });
@@ -395,7 +387,6 @@
         <div class="two"><div class="field"><label for="pl-name">Full name</label><input id="pl-name" autocomplete="name" value="${esc(me.name)}"></div>
         <div class="field"><label for="pl-email">Email</label><input id="pl-email" type="email" autocomplete="email" value="${esc(me.email)}"></div></div>
         <p class="error-msg" id="pl-err" role="alert"></p>
-        <p class="wix-note"><b>In Wix:</b> buying a plan creates a <b>member account</b> so the pass is used automatically next time they book. Memberships can include a free trial period and set start dates.</p>
       </div>
       <div class="sheet-foot"><span class="total">${money(p.price)}<small>${p.kind === "membership" ? "per month, cancel anytime" : `valid ${p.validDays} days`}</small></span><button class="btn" type="submit">Continue</button></div></form>`, "Pass or membership");
     $("#plan-form").addEventListener("submit", e => {
@@ -480,7 +471,6 @@
       <h2 id="sheet-title">Change date</h2>
       <p>Currently: <strong>${esc(fmtLong(cur.start))}, ${fmtTime(cur.start)}</strong>. Pick another ${esc(svc.name)} session.</p>
       <div class="tickets">${options.map(s => { const l = FS.spacesLeft(s); return `<label class="ticket ${l < b.participants.length ? "disabled" : ""}"><input type="radio" name="mv" value="${s.id}" ${l < b.participants.length ? "disabled" : ""}><span><span class="t-name">${esc(fmtLong(s.start))}</span><br><span class="t-desc">${fmtTime(s.start)}</span></span><span class="t-desc">${l ? l + " left" : "Full"}</span></label>`; }).join("") || "<p class='empty'>No other sessions available.</p>"}</div>
-      <p class="wix-note"><b>In Wix:</b> customers can move a class booking to another session of the <b>same class</b>, within the time limit set in the booking policy. Course bookings can’t be moved this way.</p>
     </div><div class="sheet-foot"><span></span><button type="button" class="btn" id="do-move">Move booking</button></div>`, "Manage booking");
     $("#do-move").addEventListener("click", () => {
       const v = $('input[name="mv"]:checked', content); if (!v) { toast("Choose a new session first."); return; }
@@ -494,7 +484,6 @@
       <h2 id="sheet-title">Cancel booking?</h2>
       <p><strong>${esc(svc.name)}</strong>, ${esc(fmtLong(s.start))} at ${fmtTime(s.start)}.</p>
       <p>${hrs < 24 ? "This session starts within 24 hours, so cancelling now won’t be refunded or credited." : b.ticket === "pass" ? "Your session will be credited back to your pass." : b.amount > 0 ? `You’ll be refunded ${money(b.amount)}.` : "Your place will be released."}</p>
-      <p class="wix-note"><b>In Wix:</b> refunds, credits back to a pass, and late-cancellation fees all follow the <b>booking policy</b>. Alex can override any of them from the dashboard.</p>
     </div><div class="sheet-foot"><button type="button" class="btn-plain" id="keep">Keep booking</button><button type="button" class="btn" id="do-cancel">Cancel booking</button></div>`, "Manage booking");
     $("#keep").addEventListener("click", () => sheet.close());
     $("#do-cancel").addEventListener("click", () => { const out = FS.cancelBooking(id); sheet.close(); toast(out); renderMine(); renderTimetable(); });

@@ -12,27 +12,6 @@
 }
 .chip-btn[aria-pressed="true"] { background: var(--sun); color: var(--plum); border-color: var(--sun); }
 
-/* Wix notes */
-.wix-note { display: none; }
-.show-wix .wix-note {
-  display: block; margin: .6rem 0; padding: .55rem .75rem .55rem 2.1rem; position: relative;
-  background: #FFF4C2; color: #3A2C00; border: 1.5px dashed #C9A100; border-radius: 10px;
-  font-size: .86rem; line-height: 1.45; max-width: 70ch;
-}
-.show-wix .wix-note::before {
-  content: "W"; position: absolute; left: .55rem; top: .55rem; width: 1.15rem; height: 1.15rem;
-  border-radius: 4px; background: #3A2C00; color: #FFF4C2; font-weight: 800; font-size: .72rem;
-  display: grid; place-items: center;
-}
-.show-wix .wix-note b { font-weight: 700; }
-.show-wix .wix-note.warn { background: #FFE1D6; border-color: #D2501E; color: #4A1606; }
-.show-wix .wix-note.warn::before { content: "!"; background: #4A1606; color: #FFE1D6; }
-.show-wix .wix-note.plus { background: #DDF5E3; border-color: #2E9E55; color: #0F3B1E; }
-.show-wix .wix-note.plus::before { content: "+"; background: #0F3B1E; color: #DDF5E3; }
-@media (prefers-color-scheme: dark) {
-  .show-wix .wix-note { filter: saturate(.9) brightness(.95); }
-}
-
 /* Booking page header */
 .book-hero { padding: clamp(2rem, 5vw, 3.5rem) 0 1rem; }
 .book-hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); color: var(--accent-text); margin-bottom: .3em; }
