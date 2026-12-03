@@ -42,19 +42,56 @@
   const DAY = 86400000;
   const mondayOf = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
 
+  /* Filters live in a panel: classes grouped by type, levels in a grid */
+  const GROUPS = [
+    ["Group training", "For everyone, from first session to regular lifter"],
+    ["Competition preparation", "For lifters with a competition in mind"],
+    ["Juniors", "Ages 8 to 17, with a parent or guardian"],
+    ["Courses", "Book once for every date"]
+  ];
+  const LEVELS = [["all", "Any level"], ["Beginner", "Beginner"], ["Intermediate", "Intermediate"], ["Advanced", "Advanced"]];
+  const shortName = s => s.name.replace("Kettlebell Sport ", "");
+  const passes = (svc, f) => (f.cls === "all" || svc.id === f.cls) && (f.level === "all" || svc.level === f.level || svc.level === "All levels");
+  const countFor = f => FS.upcoming().filter(s => { const v = FS.svc(s.serviceId); return passes(v, f) && (v.type !== "course" || FS.courseDates(v.id)[0].id === s.id); }).length;
+  let draftF = null;
+
   function buildFilters() {
+    const panel = $("#filter-panel");
+    $("#filter-open").addEventListener("click", () => { draftF = { ...filters }; drawPanel(); panel.showModal(); });
+    $("#fp-close").addEventListener("click", () => panel.close());
+    panel.addEventListener("click", e => { if (e.target === panel) panel.close(); });
+    $("#fp-reset").addEventListener("click", () => { draftF = { cls: "all", level: "all" }; drawPanel(); });
+    $("#fp-apply").addEventListener("click", () => { Object.assign(filters, draftF); panel.close(); renderTimetable(); updateSummary(); });
+    $("#filter-clear").addEventListener("click", () => { filters.cls = "all"; filters.level = "all"; renderTimetable(); updateSummary(); });
+    updateSummary();
+  }
+  function updateSummary() {
+    const cls = filters.cls === "all" ? "All classes" : shortName(FS.svc(filters.cls));
+    const lvl = LEVELS.find(l => l[0] === filters.level)[1];
+    $("#filter-summary").textContent = `${cls} · ${lvl}`;
+    const active = filters.cls !== "all" || filters.level !== "all";
+    $("#filter-open").classList.toggle("active", active);
+    $("#filter-clear").hidden = !active;
+  }
+  function drawPanel() {
     const services = FS.state.services;
-    const fc = $("#filter-class"), fl = $("#filter-level");
-    fc.querySelectorAll(".pill").forEach(p => p.remove()); fl.querySelectorAll(".pill").forEach(p => p.remove());
-    const add = (wrap, val, label, key, cls = "") => {
-      const b = document.createElement("button"); b.type = "button"; b.className = "pill " + cls; b.textContent = label; b.dataset.val = val;
-      b.setAttribute("aria-pressed", String(filters[key] === val));
-      b.addEventListener("click", () => { filters[key] = val; $$(".pill", wrap).forEach(x => x.setAttribute("aria-pressed", String(x.dataset.val === val))); renderTimetable(); });
-      wrap.appendChild(b);
-    };
-    add(fc, "all", "Full timetable", "cls");
-    services.forEach(s => add(fc, s.id, s.name.replace("Kettlebell Sport ", ""), "cls"));
-    ["all", "Beginner", "Intermediate", "Advanced"].forEach(l => add(fl, l, l === "all" ? "Any level" : l, "level", "level"));
+    const tile = (id, label, color, sub) => `<button type="button" class="fp-tile" data-cls="${id}" aria-pressed="${draftF.cls === id}">
+        ${color ? `<svg viewBox="0 0 608 790" style="--bell:${color}" aria-hidden="true"><use href="#bell"/></svg>` : `<span class="fp-all" aria-hidden="true">All</span>`}
+        <span><span class="fp-name">${esc(label)}</span>${sub ? `<span class="fp-sub">${esc(sub)}</span>` : ""}</span></button>`;
+    const known = GROUPS.map(g => g[0]);
+    const groups = [...GROUPS, ...[...new Set(services.map(s => s.category))].filter(c => !known.includes(c)).map(c => [c, ""])];
+    $("#fp-body").innerHTML = `
+      <section class="fp-section"><h3>Level</h3>
+        <div class="fp-levels" role="group" aria-label="Level">${LEVELS.map(([v, l]) => `<button type="button" data-level="${v}" aria-pressed="${draftF.level === v}">${l}</button>`).join("")}</div></section>
+      <section class="fp-section"><h3>Class</h3>
+        <div class="fp-grid">${tile("all", "Full timetable", null, "Every class")}</div>
+        ${groups.map(([g, d]) => { const list = services.filter(s => s.category === g); if (!list.length) return "";
+          return `<div class="fp-group"><h4>${esc(g)}${d ? `<small>${esc(d)}</small>` : ""}</h4><div class="fp-grid">${list.map(s => tile(s.id, shortName(s), s.bell, s.level)).join("")}</div></div>`; }).join("")}
+      </section>`;
+    $$("[data-level]", $("#fp-body")).forEach(b => b.addEventListener("click", () => { draftF.level = b.dataset.level; drawPanel(); }));
+    $$("[data-cls]", $("#fp-body")).forEach(b => b.addEventListener("click", () => { draftF.cls = b.dataset.cls; drawPanel(); }));
+    const n = countFor(draftF);
+    const btn = $("#fp-apply"); btn.textContent = n ? `Show ${n} upcoming session${n === 1 ? "" : "s"}` : "No sessions match"; btn.disabled = !n;
   }
 
   function renderTimetable() {
@@ -70,8 +107,7 @@
       const t = new Date(s.start); if (t < now || t < wStart || t >= wEnd || s.cancelled) return false;
       const svc = FS.svc(s.serviceId);
       if (svc.type === "course" && FS.courseDates(svc.id)[0].id !== s.id) return false;
-      if (filters.cls !== "all" && svc.id !== filters.cls) return false;
-      if (filters.level !== "all" && svc.level !== filters.level && svc.level !== "All levels") return false;
+      if (!passes(svc, filters)) return false;
       return true;
     }).sort((a, b) => new Date(a.start) - new Date(b.start));
 

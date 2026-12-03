@@ -63,10 +63,18 @@
 
       <!-- TIMETABLE -->
       <section class="panel" id="panel-timetable" role="tabpanel" aria-labelledby="tab-timetable">
-        <div class="filters">
-          <div class="filter-row" id="filter-class" aria-label="Filter by class"><span class="label">Classes</span></div>
-          <div class="filter-row" id="filter-level" aria-label="Filter by level"><span class="label">Level</span></div>
+        <div class="filter-bar">
+          <button type="button" class="filter-btn" id="filter-open" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 5h18v2l-7 7v5l-4 2v-7L3 7V5Z"/></svg>
+            <span><span class="fb-label">Filter</span><span class="fb-summary" id="filter-summary">All classes · Any level</span></span>
+          </button>
+          <button type="button" class="btn-plain" id="filter-clear" hidden>Clear</button>
         </div>
+        <dialog class="filter-panel" id="filter-panel" aria-labelledby="fp-title">
+          <div class="fp-head"><h2 id="fp-title">Filter the timetable</h2><button type="button" class="icon-btn" id="fp-close" aria-label="Close">×</button></div>
+          <div class="fp-body" id="fp-body"></div>
+          <div class="fp-foot"><button type="button" class="btn-plain" id="fp-reset">Reset</button><button type="button" class="btn" id="fp-apply">Show sessions</button></div>
+        </dialog>
 
         <div class="week-nav">
           <button type="button" class="icon-btn" id="week-prev" aria-label="Previous week">‹</button>
